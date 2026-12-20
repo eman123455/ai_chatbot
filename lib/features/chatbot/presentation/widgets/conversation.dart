@@ -1,30 +1,23 @@
 import 'package:ai_chatbot/features/chatbot/data/models/chat_message_model/chat_message_model.dart';
+import 'package:ai_chatbot/features/chatbot/presentation/widgets/chat_messages_list.dart';
+import 'package:ai_chatbot/features/chatbot/presentation/widgets/chat_messages_loading_list.dart';
 import 'package:flutter/material.dart';
 
-import 'bot_message.dart';
-import 'message_bubble.dart';
-
 class Conversation extends StatelessWidget {
-  const Conversation({super.key, required this.messages});
+  const Conversation({
+    super.key,
+    required this.messages,
+    this.isLoading = false,
+  });
+
   final List<ChatMessageModel> messages;
+  final bool isLoading;
+
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: const EdgeInsets.fromLTRB(18, 10, 18, 4),
-      itemCount: messages.length,
-      itemBuilder: (context, index) {
-        final message = messages[index];
-        final text = message.parts
-                ?.map((part) => part.text ?? '')
-                .where((part) => part.isNotEmpty)
-                .join('\n') ??
-            '';
-        final isUser = message.role == 'user';
-
-        return isUser
-            ? MessageBubble(text: text, isUser: true)
-            : BotMessage(text: text);
-      },
-    );
+     if(isLoading){
+      return ChatMessagesLoadingList(messages: messages);
+     }
+     return ChatMessagesList(messages: messages);
   }
 }

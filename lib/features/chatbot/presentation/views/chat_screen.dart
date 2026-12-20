@@ -7,8 +7,8 @@ import '../widgets/conversation.dart';
 import '../widgets/chat_input_bar.dart';
 
 class ChatScreen extends StatelessWidget {
-  ChatScreen({super.key});
-  final List<ChatMessageModel> messages = [];
+  const ChatScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -39,7 +39,10 @@ class ChatScreen extends StatelessWidget {
                               .read<GeminiChatCubit>()
                               .messages;
 
-                          return Conversation(messages: messages);
+                          return Conversation(
+                            messages: messages,
+                            isLoading: state is GeminiChatLoading,
+                          );
                         },
                       ),
                     ),

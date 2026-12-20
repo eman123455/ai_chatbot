@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 
+import 'loading_bubble.dart';
+
 class BotMessage extends StatelessWidget {
   final String text;
+  final bool isLoading;
 
-  const BotMessage({super.key, required this.text});
+  const BotMessage({
+    super.key,
+    required this.text,
+    this.isLoading = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +29,16 @@ class BotMessage extends StatelessWidget {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(
-                color: Color(0xFF68717B),
-                fontSize: 20,
-                height: 1.5,
-              ),
-            ),
+            child: isLoading
+                ? const LoadingBubble()
+                : Text(
+                    text,
+                    style: const TextStyle(
+                      color: Color(0xFF68717B),
+                      fontSize: 20,
+                      height: 1.5,
+                    ),
+                  ),
           ),
         ],
       ),
