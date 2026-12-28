@@ -1,4 +1,3 @@
-import 'package:ai_chatbot/features/chatbot/data/models/chat_message_model/chat_message_model.dart';
 import 'package:ai_chatbot/features/chatbot/presentation/manager/cubit/gemini_chat_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
