@@ -28,6 +28,7 @@ class _ChatInputBarState extends State<ChatInputBar> {
             children: [
               Expanded(
                 child: TextField(
+                  key: const Key('chat_input_bar_text_field'),
                   controller: _messageController,
                   decoration: const InputDecoration(
                     hintText: 'Write your message',

@@ -1,21 +1,18 @@
-import 'package:ai_chatbot/core/constants/constants.dart';
 import 'package:ai_chatbot/core/services/api_service.dart';
 import 'package:ai_chatbot/features/chatbot/data/models/chat_message_model/chat_message_model.dart';
 import 'package:ai_chatbot/features/chatbot/data/models/gemini_response_model/gemini_response_model.dart';
 import 'package:dio/dio.dart';
 
 class GeminiChatService {
-  final ApiService _apiService;
+  final ApiService apiService;
   final String apiKey;
-  GeminiChatService({ApiService? apiService, required this.apiKey})
-      : _apiService =
-            apiService ?? ApiService(baseUrl: Constants.geminiBaseUrl);
+  GeminiChatService({ required this.apiService, required this.apiKey});
 
   Future<ChatMessageModel> sendMessage(List<ChatMessageModel> messages) async {
     late Exception exception;
     for (int i = 0; i < 3; i++) {
       try {
-        final response = await _apiService.post(
+        final response = await apiService.post(
           endpoint: '/v1beta/models/gemini-3.5-flash:generateContent',
           data: {
             'contents': messages.map((message) => message.toJson()).toList(),
@@ -38,9 +35,7 @@ class GeminiChatService {
           rethrow; // If it's not a retryable error, rethrow the exception
         }
         if (i < 2) {
-          await Future.delayed(
-            Duration(seconds: (i + 1)),
-          ); //Future delay
+          await Future.delayed(Duration(seconds: (i + 1))); //Future delay
         }
       }
     }

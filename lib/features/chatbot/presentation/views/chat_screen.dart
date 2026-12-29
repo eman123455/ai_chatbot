@@ -1,3 +1,4 @@
+import 'package:ai_chatbot/core/utils/service_locator.dart';
 import 'package:ai_chatbot/features/chatbot/presentation/manager/cubit/gemini_chat_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -11,7 +12,7 @@ class ChatScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => GeminiChatCubit(),
+      create: (_) => getIt<GeminiChatCubit>(),
       child: Scaffold(
         body: SafeArea(
           child: Center(
@@ -41,6 +42,12 @@ class ChatScreen extends StatelessWidget {
                           return Conversation(
                             messages: messages,
                             isLoading: state is GeminiChatLoading,
+                            errorMessage: state is GeminiChatError
+                                ? state.errorMessage
+                                : null,
+                            onRetry: context
+                                .read<GeminiChatCubit>()
+                                .retryLastMessage,
                           );
                         },
                       ),
